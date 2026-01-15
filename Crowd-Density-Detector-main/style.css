@@ -1,0 +1,141 @@
+/* style.css */
+/* 1. Register the Negrita font from your fonts folder */
+@font-face {
+  font-family: 'NegritaPro';
+  src: url('fonts/NegritaPro.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* BACKGROUND: This puts the street photo behind everything */
+  background: url('crowd.jpg') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* THE DESIGN: This creates the blurred purple container */
+#container {
+  max-width: 1200px;
+  width: 95%;
+  background: rgba(65, 48, 90, 0.5); 
+  backdrop-filter: blur(15px);
+  border-radius: 50px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* THE TITLE: Updated to use NegritaPro font while keeping original effects */
+#mainTitle {
+  font-family: 'NegritaPro', sans-serif; 
+  font-size: 3.5rem;
+  text-transform: uppercase;
+  line-height: 0.85;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #D1D9FF; 
+  text-shadow: 5px 5px 0px #4D79FF; 
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+}
+
+#mainTitle span {
+  display: block;
+  color: #FFD300; 
+  font-size: 4.5rem;
+  font-family: 'NegritaPro', sans-serif;
+}
+
+#mainTitle:hover {
+  transform: scale(1.05) rotate(-1deg);
+  text-shadow: 8px 8px 0px #4D79FF;
+}
+
+/* THE WHITE PODS: From your design image */
+#mainWrapper {
+  display: flex;
+  width: 100%;
+  gap: 20px;
+}
+
+#videoWrapper, #peopleList, #chartWrapper {
+  background: #ffffff;
+  border-radius: 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+#videoWrapper {
+  flex: 1.8;
+  height: 480px;
+  position: relative;
+}
+
+video, #canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* Keep your mirror effect */
+}
+
+#sidePanel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#peopleList {
+  flex: 1;
+  padding: 20px;
+  color: #333;
+}
+
+/* RESTORED: This styles your coordinate list like the first version */
+#peopleDetails {
+  list-style: none;
+  max-height: 160px;
+  overflow-y: auto;
+  font-family: monospace;
+}
+
+#chartWrapper {
+  flex: 1.2;
+  padding: 10px;
+}
+
+#densityStatus {
+  margin-top: 25px;
+  background-color: #00C853; 
+  color: #ffffff;
+  padding: 12px 50px;
+  border-radius: 100px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* CSS for the Voice Toggle as per your HTML */
+#voiceToggleContainer {
+  margin-top: 15px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

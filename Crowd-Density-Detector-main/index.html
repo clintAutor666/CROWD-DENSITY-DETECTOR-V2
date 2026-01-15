@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crowd Density Detector</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Archivo+Black&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="container">
+    <h1 id="mainTitle">Crowd Density <span>DETECTOR</span></h1>
+
+    <div id="mainWrapper">
+      <div id="videoWrapper">
+        <video id="video" autoplay muted></video>
+        <canvas id="canvas"></canvas>
+      </div>
+
+      <div id="sidePanel">
+        <div id="peopleList">
+          <h2>Detected People</h2>
+          <ul id="peopleDetails"></ul>
+        </div>
+        <div id="chartWrapper">
+          <canvas id="crowdChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div id="densityStatus">🔄 Initializing...</div>
+
+    <div id="voiceToggleContainer">
+      <label for="voiceToggle">🔊 Voice Feedback</label>
+      <input type="checkbox" id="voiceToggle" checked />
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.9.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
